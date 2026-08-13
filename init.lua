@@ -171,6 +171,11 @@ do
   -- instead raise a dialog asking if you wish to save the current file(s)
   -- See `:help 'confirm'`
   vim.o.confirm = true
+
+  -- Command-line completion: fill in the longest common prefix first (so you can
+  -- keep typing to narrow it down) instead of jumping straight to the first match.
+  -- See `:help 'wildmode'`
+  vim.o.wildmode = 'longest:full,full'
 end
 
 -- ============================================================
