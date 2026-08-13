@@ -300,6 +300,7 @@ do
   --
   -- See `:help vim.pack-events`
   vim.api.nvim_create_autocmd('PackChanged', {
+    group = vim.api.nvim_create_augroup('kickstart-pack-changed', { clear = true }),
     callback = function(ev)
       local name = ev.data.spec.name
       local kind = ev.data.kind
@@ -938,6 +939,7 @@ do
 
   local available_parsers = require('nvim-treesitter').get_available()
   vim.api.nvim_create_autocmd('FileType', {
+    group = vim.api.nvim_create_augroup('kickstart-treesitter-attach', { clear = true }),
     callback = function(args)
       local buf, filetype = args.buf, args.match
 
