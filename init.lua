@@ -176,6 +176,10 @@ do
   -- keep typing to narrow it down) instead of jumping straight to the first match.
   -- See `:help 'wildmode'`
   vim.o.wildmode = 'longest:full,full'
+
+  -- Spell checking. See `:help spell`
+  vim.o.spelllang = 'en_us'
+  vim.o.spell = true
 end
 
 -- ============================================================
@@ -769,6 +773,7 @@ do
   local ensure_installed = vim.tbl_keys(servers or {})
   vim.list_extend(ensure_installed, {
     -- You can add other tools here that you want Mason to install
+    'prettierd', -- Used to format Markdown (and other web-ish filetypes)
   })
 
   require('mason-tool-installer').setup { ensure_installed = ensure_installed }
@@ -802,6 +807,7 @@ do
       local enabled_filetypes = {
         -- lua = true,
         -- python = true,
+        markdown = true,
       }
       if enabled_filetypes[vim.bo[bufnr].filetype] then
         return { timeout_ms = 500 }
@@ -819,7 +825,7 @@ do
       -- python = { "isort", "black" },
       --
       -- You can use 'stop_after_first' to run the first available formatter from the list
-      -- javascript = { "prettierd", "prettier", stop_after_first = true },
+      markdown = { 'prettierd', 'prettier', stop_after_first = true },
     },
   }
 
