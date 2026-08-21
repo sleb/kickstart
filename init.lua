@@ -705,6 +705,8 @@ do
 
     stylua = {}, -- Used to format Lua code
 
+    taplo = {}, -- TOML language server (schema validation via SchemaStore)
+
     -- Special Lua Config, as recommended by neovim help docs
     lua_ls = {
       on_init = function(client)
