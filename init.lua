@@ -777,6 +777,15 @@ do
     vim.lsp.config(name, server)
     vim.lsp.enable(name)
   end
+
+  -- knap: markdown LSP (https://github.com/sleb/knap), installed via `cargo install knap`.
+  -- Not in Mason's registry, so it's configured/enabled directly rather than through `servers`.
+  vim.lsp.config('knap', {
+    cmd = { 'knap', 'lsp' },
+    filetypes = { 'markdown' },
+    root_markers = { 'knap.toml', '.git' },
+  })
+  vim.lsp.enable 'knap'
 end
 
 -- ============================================================
