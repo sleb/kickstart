@@ -664,7 +664,16 @@ do
 
   -- Useful status updates for LSP.
   vim.pack.add { gh 'j-hui/fidget.nvim' }
-  require('fidget').setup {}
+  require('fidget').setup {
+    progress = {
+      display = {
+        -- lua_ls reports separate "Loading workspace" progress bars for the
+        -- workspace and its library, which otherwise stack up as duplicate
+        -- status lines in the bottom right. Show only one at a time per server.
+        render_limit = 1,
+      },
+    },
+  }
 
   --  This function gets run when an LSP attaches to a particular buffer.
   --    That is to say, every time a new file is opened that is associated with
